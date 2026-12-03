@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101913">
+<meta name="description" content="开启研究档案，收集医学影像实验室成员卡。">
+<title>影像档案室 · 实验室卡牌</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./game.js"></script>
+</head>
+<body>
+<header class="top"><a href="../">← 返回博客</a><a href="#collection">我的图鉴 ↓</a></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="intro">
+    <p class="label">医学影像系统与应用实验室</p>
+    <h1 id="title">影像档案室</h1>
+    <p class="lead">打开档案包，收集师生和校友卡。</p>
+    <div class="actions"><button id="open-one" class="primary">开 1 包</button><button id="open-five">开 5 包</button></div>
+    <p class="note">每包 1 张 · 免费开包 · 进度保存在当前浏览器</p>
+    <details><summary>查看开包概率</summary><p id="odds"></p></details>
+  </div>
+  <div class="pack" aria-hidden="true"><div class="pack-code">LAB ARCHIVES</div><div class="scan"><div></div><div></div><div></div></div><span>医学影像 · 人物档案</span></div>
+</section>
+<section id="results" class="section" aria-labelledby="results-title" hidden>
+  <h2 id="results-title">本次开包</h2><p id="announcement" role="status" aria-live="polite"></p><ul id="draws" class="cards"></ul>
+</section>
+<section id="collection" class="section" aria-labelledby="collection-title">
+  <div class="section-head"><div><h2 id="collection-title">我的图鉴</h2><p id="progress"></p></div><div class="filters">
+  <label>搜索姓名 <input id="search" type="search" placeholder="输入姓名"></label>
+  <label>稀有度 <select id="rarity"><option value="">全部稀有度</option><option>N</option><option>R</option><option>SR</option><option>SB</option><option>UR</option></select></label>
+  <label class="check"><input id="owned" type="checkbox"> 仅已收录</label></div></div>
+  <p id="empty" hidden>没有符合筛选条件的卡。</p><ul id="cards" class="cards"></ul>
+</section>
+</main>
+<footer>卡面寿命为游戏内随机设定，与人物实际寿命无关。</footer>
+<template id="card-template"><li class="card"><div class="card-top"><span class="id"></span><span class="tier"></span></div><div class="monogram" aria-hidden="true"></div><div class="card-body"><strong class="name"></strong><span class="group"></span><p class="field"></p><p class="meta"><span class="lifespan"></span><span class="count"></span></p></div></li></template>
+</body>
+</html>
